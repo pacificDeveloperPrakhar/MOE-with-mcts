@@ -1,0 +1,13 @@
+processors:&worker
+  image: my-worker-image:latest
+  restart: always
+  environment:
+    - WORKER_ENV=production
+    - QUEUE=default
+  volumes:
+    - ../../storage_data_chess/
+  command: ["python", "worker.py"]
+  networks:
+    - fen_evaluator_network
+  depen_on:
+    - [gateway]                                              
